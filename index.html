@@ -1,0 +1,9 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Маршрут</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#dfe6e1;color:#141210;font:600 20px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}</style></head><body><p id="m">Открываю…</p><script>
+(async()=>{const m=document.getElementById('m'),k=location.hash.slice(1,23),P='p-e035004ff1b6.bin';if(k.length<22){m.textContent='Открой ссылку целиком, вместе с частью после #.';return}
+let C=null;try{C=await caches.open('krug')}catch(e){}
+try{let r=C&&await C.match(P),b;
+if(r)b=new Uint8Array(await r.arrayBuffer());else{r=await fetch(P);if(!r.ok)throw 0;const n=+r.headers.get('content-length'),d=r.body.getReader(),a=[];let g=0;for(;;){const x=await d.read();if(x.done)break;a.push(x.value);g+=x.value.length;if(n)m.textContent='Открываю… '+Math.min(99,Math.round(g/n*100))+'%'}b=new Uint8Array(await new Blob(a).arrayBuffer());
+if(C)try{await C.put(P,new Response(b));for(const q of await C.keys())if(/p-.*bin$/.test(q.url)&&!q.url.endsWith(P))await C.delete(q)}catch(e){}}
+const q=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},q,b.slice(12)),t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+try{if(C)await C.add('./');await navigator.serviceWorker.register('sw.js')}catch(e){}
+document.open();document.write(t);document.close()}catch(e){m.textContent='Не открылось. Проверь интернет и открой ссылку ещё раз.'}})()</script></body></html>

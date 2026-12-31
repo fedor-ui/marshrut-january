@@ -1,0 +1,2 @@
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.mode!=='navigate')return;e.respondWith((async()=>{const c=await caches.open('krug');try{const r=await Promise.race([fetch(e.request),new Promise((_,j)=>setTimeout(j,5000))]);if(r.ok)await c.put('./',r.clone());return r}catch(x){return await c.match('./')||fetch(e.request)}})())});
